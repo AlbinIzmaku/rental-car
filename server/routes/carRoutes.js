@@ -13,29 +13,34 @@ const {
   deleteCarImage,
   setPrimaryImage,
 } = require("../controllers/carController");
+const asyncHandler = require("../middleware/asyncHandler");
 
 const { protect, authorize } = require("../middleware/authMiddleware");
 const upload = require("../middleware/uploadMiddleware");
 
-router.get("/", getAllCars);
-//router.get("/", getCars);
-router.get("/:id", getCarById);
-router.post("/", protect, authorize("admin"), createCar);
-router.put("/:id", protect, authorize("admin"), updateCar);
-router.delete("/:id", protect, authorize("admin"), deleteCar);
+router.get("/", asyncHandler(getAllCars));
+router.get("/:id", asyncHandler(getCarById));
+router.post("/", protect, authorize("admin"), asyncHandler(createCar));
+router.put("/:id", protect, authorize("admin"), asyncHandler(updateCar));
+router.delete("/:id", protect, authorize("admin"), asyncHandler(deleteCar));
 router.post(
   "/:id/images",
   protect,
   authorize("admin"),
   upload.array("images", 10),
-  uploadCarImages,
+  asyncHandler(uploadCarImages),
 );
-router.delete("/:id/images", protect, authorize("admin"), deleteCarImage);
+router.delete(
+  "/:id/images",
+  protect,
+  authorize("admin"),
+  asyncHandler(deleteCarImage),
+);
 router.put(
   "/:id/images/:imageId/primary",
   protect,
   authorize("admin"),
-  setPrimaryImage,
+  asyncHandler(setPrimaryImage),
 );
 
 module.exports = router;
