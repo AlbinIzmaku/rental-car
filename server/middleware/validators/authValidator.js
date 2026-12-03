@@ -23,7 +23,7 @@ const loginValidator = [
     .isEmail()
     .withMessage("Please provide a valid email"),
 
-  body("password").notEmpty().withMessage("Password is requires"),
+  body("password").notEmpty().withMessage("Password is required"),
 ];
 
 module.exports = { registerValidator, loginValidator };
