@@ -14,6 +14,9 @@ const adminCarRoutes = require("./routes/adminCarRoutes");
 const adminBookingRoutes = require("./routes/adminBookingRoutes");
 const adminReviewRoutes = require("./routes/adminReviewRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
+const { apiLimiter } = require("./middleware/rateLimitMiddleware");
+
+app.use("/api", apiLimiter);
 
 app.use("/api/cars", carRoutes);
 app.use("/api/auth", authRoutes);
