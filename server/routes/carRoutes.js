@@ -13,6 +13,11 @@ const {
   deleteCarImage,
   setPrimaryImage,
 } = require("../controllers/carController");
+const {
+  createCarValidator,
+  updateCarValidator,
+} = require("../middleware/validators/carValidator");
+const validate = require("../middleware/validate");
 const asyncHandler = require("../middleware/asyncHandler");
 
 const { protect, authorize } = require("../middleware/authMiddleware");
@@ -20,8 +25,22 @@ const upload = require("../middleware/uploadMiddleware");
 
 router.get("/", asyncHandler(getAllCars));
 router.get("/:id", asyncHandler(getCarById));
-router.post("/", protect, authorize("admin"), asyncHandler(createCar));
-router.put("/:id", protect, authorize("admin"), asyncHandler(updateCar));
+router.post(
+  "/",
+  protect,
+  authorize("admin"),
+  createCarValidator,
+  validate,
+  asyncHandler(createCar),
+);
+router.put(
+  "/:id",
+  protect,
+  authorize("admin"),
+  updateCarValidator,
+  validate,
+  asyncHandler(updateCar),
+);
 router.delete("/:id", protect, authorize("admin"), asyncHandler(deleteCar));
 router.post(
   "/:id/images",
