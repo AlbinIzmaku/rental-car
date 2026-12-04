@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import api from "@/app/services/api";
+import api from "@/services/api";
 
 export default function TestApiPage() {
   const [message, setMessage] = useState("Connecting...");
