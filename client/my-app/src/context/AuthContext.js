@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 import {
   registerUser,
@@ -13,9 +13,31 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
-  // Login
+  useEffect(() => {
+    const restoreSession = async () => {
+      const savedToken = localStorage.getItem("token");
+
+      if (!savedToken) return;
+
+      try {
+        setToken(savedToken);
+
+        const response = await getCurrentUser();
+        setUser(response.data);
+      } catch (error) {
+        localStorage.removeItem("token");
+        setToken(null);
+        setUser(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    restoreSession();
+  }, []);
+
   const login = async (credentials) => {
     const response = await loginUser(credentials);
 
@@ -30,12 +52,10 @@ export function AuthProvider({ children }) {
     return receivedUser;
   };
 
-  // Register
   const register = async (userData) => {
     return await registerUser(userData);
   };
 
-  // Logout
   const logout = () => {
     localStorage.removeItem("token");
 
