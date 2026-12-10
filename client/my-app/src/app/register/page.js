@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useForm } from "react-hook-form";
+import ErrorMessage from "@/components/ErrorMessage";
 
 export default function RegisterPage() {
   const { register: registerUser } = useAuth();
@@ -50,6 +51,7 @@ export default function RegisterPage() {
                 required: "Name is required",
               })}
             />
+            {errors.name && <ErrorMessage>{errors.name.message}</ErrorMessage>}
           </div>
 
           <div>
@@ -60,6 +62,9 @@ export default function RegisterPage() {
                 required: "Email is required",
               })}
             />
+            {errors.email && (
+              <ErrorMessage>{errors.email.message}</ErrorMessage>
+            )}
           </div>
 
           <div>
@@ -74,6 +79,9 @@ export default function RegisterPage() {
                 },
               })}
             />
+            {errors.password && (
+              <ErrorMessage>{errors.password.message}</ErrorMessage>
+            )}
           </div>
 
           <Button type="submit" disabled={isSubmitting}>

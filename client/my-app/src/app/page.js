@@ -1,9 +1,7 @@
-import Label from "@/components/Label";
-
 export default function Home() {
   return (
     <div>
-      <Label />
+      <h1>Albin Izmaku</h1>
     </div>
   );
 }
