@@ -1,9 +1,39 @@
 "use client";
 
+import Button from "@/components/Button";
 import Input from "@/components/Input";
 import Label from "@/components/Label";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
+import { useForm } from "react-hook-form";
 
 export default function RegisterPage() {
+  const { register: registerUser } = useAuth();
+  const router = useRouter();
+
+  const [error, setError] = useState("");
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm();
+
+  const onSubmit = async (formData) => {
+    try {
+      setError("");
+
+      const { confirmPassword, ...userData } = formData;
+
+      await registerUser(userData);
+
+      router.push("/login");
+    } catch (error) {
+      setError(error.response?.data?.message || "Registration failed");
+    }
+  };
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-md rounded-xl  p-8 shadow-md">
@@ -11,55 +41,25 @@ export default function RegisterPage() {
           Create an Account
         </h1>
 
-        <form className="space-y-5">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
-            {/* <label className="mb-2 block font-medium">Name</label> */}
+            <Label>Name</Label>
+            <Input type="text" data={...register("name", {
+                required: "Name is required",
+              })} />
+          </div>
 
-            {/* <input
-              className="w-full rounded-lg border p-3 outline-none focus:boder-blue-500"
-              placeholder="Enter your name"
-            /> */}
+          <div>
             <Label>Email</Label>
-            <Input/>
-            {/* error message to do */}
+            <Input type="email" />
           </div>
 
           <div>
-            <label className="mb-2 block font-medium">Email</label>
-            <input
-              type="email"
-              className="w-full rounded-lg border p-3 outline-none focus:border-blue-500"
-              placeholder="Enter your email"
-            />
-            {/* error message to do */}
+            <Label>Password</Label>
+            <Input type="password" />
           </div>
 
-          <div>
-            <label className="mb-2 block font-medium">Password</label>
-            <input
-              type="password"
-              className="w-full rounded-lg border p-3 outline-none focus:border-blue-500"
-              placeholder="Create a password"
-            />
-            {/* error message to do */}
-          </div>
-
-          <div>
-            <label className="mb-2 block font-medium">Confirm Password</label>
-            <input
-              type="password"
-              className="w-full rounded-lg border p-3 outline-none focus:border-blue-500"
-              placeholder="Confirm your password"
-            />
-            {/* error message to do */}
-          </div>
-
-          <button
-            type="submit"
-            className="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
-          >
-            Register
-          </button>
+          <Button>Register</Button>
         </form>
       </div>
     </div>
