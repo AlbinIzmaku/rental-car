@@ -1,10 +1,3 @@
-export default function Label() {
-  return (
-    <label
-      for="full-name"
-      className="block text-sm font-medium leading-6 text-white mb-2 "
-    >
-      Email
-    </label>
-  );
+export default function Label({ children }) {
+  return <label className="mb-2 block font-medium">{children}</label>;
 }
