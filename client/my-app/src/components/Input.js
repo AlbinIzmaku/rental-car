@@ -1,7 +1,7 @@
-export default function Input({ type }) {
+export default function Input({ ...props }) {
   return (
     <input
-      type={type}
+      {...props}
       className="w-full rounded-lg border p-3 outline-none focus:border-blue-500"
       placeholder="Enter your name"
     />

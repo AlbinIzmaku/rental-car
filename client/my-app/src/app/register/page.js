@@ -44,22 +44,41 @@ export default function RegisterPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
             <Label>Name</Label>
-            <Input type="text" data={...register("name", {
+            <Input
+              type="text"
+              {...register("name", {
                 required: "Name is required",
-              })} />
+              })}
+            />
           </div>
 
           <div>
             <Label>Email</Label>
-            <Input type="email" />
+            <Input
+              type="email"
+              {...register("email", {
+                required: "Email is required",
+              })}
+            />
           </div>
 
           <div>
             <Label>Password</Label>
-            <Input type="password" />
+            <Input
+              type="password"
+              {...register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 8,
+                  message: "Password must contain at least 8 characters",
+                },
+              })}
+            />
           </div>
 
-          <Button>Register</Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Registring..." : "Register"}
+          </Button>
         </form>
       </div>
     </div>
