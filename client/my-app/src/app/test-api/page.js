@@ -2,25 +2,18 @@
 
 import { useEffect, useState } from "react";
 import api from "@/services/api";
+import Header from "@/components/Header";
 
 export default function TestApiPage() {
-  const [message, setMessage] = useState("Connecting...");
+  
 
-  useEffect(() => {
-    const testConnection = async () => {
-      try {
-        const response = await api.get("/cars");
+  return (
+    <div>
+      <Header />
+      <h1>Albin Izmaku</h1>
+      <p>Alkasdj;fajsd;fkljsad;klfjsk;ldf</p>
+    </div>
+    
 
-        setMessage("Backend connected successfully!");
-        console.log(response.data);
-      } catch (error) {
-        console.error(error);
-        setMessage("Could not connect to backend.");
-      }
-    };
-
-    testConnection();
-  }, []);
-
-  return <h1>{message}</h1>;
+  )
 }
